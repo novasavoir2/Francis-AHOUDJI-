@@ -1,0 +1,1444 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"/>
+<title>Administration — Francis AHOUDJI · Franco Digital</title>
+<meta name="robots" content="noindex,nofollow"/>
+<meta name="theme-color" content="#3d0000"/>
+<link rel="icon" type="image/jpeg" href="fa.jpg"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700;900&family=Montserrat:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet"/>
+<style>
+:root{
+  --fond:#3d0000;--fond-4:#2b0000;--fond-5:#1a0000;
+  --or:#b8922e;--or-clair:#d4af5a;--or-vif:#e8c869;--or-fonce:#8a6a1f;
+  --texte:#f7f2e9;--texte-2:#e6dccb;--texte-3:#b8a691;
+  --border:rgba(212,175,90,.24);--border-fort:rgba(212,175,90,.5);
+  --f-d:'Cinzel',Georgia,serif;
+  --f-b:'Montserrat',system-ui,-apple-system,sans-serif;
+  --f-m:'JetBrains Mono',monospace;
+  --danger:#a52a2a;
+  --success:#2d7a4e;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background-color:var(--fond);
+  background-image:radial-gradient(ellipse 120% 80% at 50% -10%,#610c0c 0%,var(--fond) 45%,var(--fond-4) 100%);
+  background-attachment:fixed;
+  color:var(--texte-2);
+  font-family:var(--f-b);
+  line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+  min-height:100vh;
+}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
+img{display:block;max-width:100%;height:auto}
+svg{display:block}
+::selection{background:var(--or-clair);color:var(--fond-5)}
+::-webkit-scrollbar{width:8px}
+::-webkit-scrollbar-track{background:var(--fond-5)}
+::-webkit-scrollbar-thumb{background:var(--or-fonce);border-radius:4px}
+:focus-visible{outline:2px solid var(--or-vif);outline-offset:2px}
+
+/* ===== AUTH SCREEN ===== */
+.auth-screen{
+  min-height:100vh;display:flex;align-items:center;justify-content:center;
+  padding:24px;
+}
+.auth-screen[hidden]{display:none}
+.auth-card{
+  width:100%;max-width:440px;
+  background:linear-gradient(180deg,rgba(86,10,10,.55),rgba(26,0,0,.85));
+  border:1px solid var(--border-fort);
+  border-radius:8px;
+  padding:clamp(28px,4vw,44px);
+  box-shadow:0 30px 80px rgba(0,0,0,.6);
+}
+.auth-card .brand{
+  font-family:var(--f-d);font-weight:900;font-size:1.15rem;
+  letter-spacing:.12em;text-transform:uppercase;
+  background:linear-gradient(120deg,#fff 30%,var(--or-vif) 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  text-align:center;margin-bottom:6px;
+}
+.auth-card .brand span{-webkit-text-fill-color:var(--or-clair);color:var(--or-clair)}
+.auth-card .eyebrow{
+  font-family:var(--f-m);font-size:.62rem;letter-spacing:.3em;text-transform:uppercase;
+  color:var(--or-clair);text-align:center;display:block;margin-bottom:1.8rem;
+}
+.auth-card h1{
+  font-family:var(--f-d);font-size:1.6rem;font-weight:700;color:var(--texte);
+  text-align:center;margin-bottom:.4rem;
+}
+.auth-card .sub{text-align:center;color:var(--texte-3);font-size:.88rem;margin-bottom:2rem;font-weight:300}
+.field{margin-bottom:1.1rem}
+.field label{
+  display:block;font-family:var(--f-m);font-size:.62rem;letter-spacing:.18em;
+  text-transform:uppercase;color:var(--or-clair);margin-bottom:.5rem;
+}
+.field input,.field textarea,.field select{
+  width:100%;padding:.85rem 1rem;
+  background:rgba(26,0,0,.6);
+  border:1px solid var(--border);
+  border-radius:4px;
+  color:var(--texte);
+  font-family:var(--f-b);font-size:.92rem;
+  transition:border-color .2s,background .2s;
+}
+.field input:focus,.field textarea:focus,.field select:focus{
+  outline:none;border-color:var(--or-clair);background:rgba(26,0,0,.85);
+}
+.field textarea{resize:vertical;min-height:80px;line-height:1.5}
+.field input::placeholder,.field textarea::placeholder{color:var(--texte-3);opacity:.5}
+
+.btn-primary,.btn-ghost,.btn-danger,.btn-sm{
+  display:inline-flex;align-items:center;gap:.5rem;
+  padding:.8rem 1.5rem;border-radius:4px;
+  font-family:var(--f-d);font-size:.68rem;font-weight:700;
+  letter-spacing:.16em;text-transform:uppercase;
+  transition:all .25s;cursor:pointer;white-space:nowrap;
+}
+.btn-primary{background:var(--or-clair);color:var(--fond-5);border:none}
+.btn-primary:hover{background:var(--or-vif);transform:translateY(-1px)}
+.btn-primary:disabled{opacity:.5;cursor:not-allowed;transform:none}
+.btn-ghost{background:transparent;color:var(--texte);border:1.5px solid var(--border-fort)}
+.btn-ghost:hover{border-color:var(--or-clair);color:var(--or-clair);background:rgba(212,175,90,.08)}
+.btn-danger{background:transparent;color:#e0a0a0;border:1.5px solid rgba(165,42,42,.6)}
+.btn-danger:hover{background:rgba(165,42,42,.2);border-color:#e0a0a0;color:#fff}
+.btn-sm{padding:.55rem 1rem;font-size:.6rem;letter-spacing:.14em}
+.auth-card .btn-primary{width:100%;justify-content:center;padding:1rem}
+.auth-error{
+  background:rgba(165,42,42,.2);border:1px solid rgba(165,42,42,.5);
+  color:#e0a0a0;padding:.8rem 1rem;border-radius:4px;
+  font-size:.85rem;margin-bottom:1rem;text-align:center;
+}
+.auth-error[hidden]{display:none}
+
+/* ===== DASHBOARD ===== */
+.dashboard{min-height:100vh;padding-top:64px}
+.dashboard[hidden]{display:none}
+
+.site-top{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  background:rgba(26,0,0,.92);
+  backdrop-filter:blur(20px) saturate(180%);
+  -webkit-backdrop-filter:blur(20px) saturate(180%);
+  border-bottom:1px solid var(--border);
+}
+.site-top-inner{
+  display:flex;align-items:center;justify-content:space-between;gap:1rem;
+  padding:.9rem clamp(16px,3vw,32px);max-width:1440px;margin-inline:auto;
+}
+.brand{
+  font-family:var(--f-d);font-weight:900;font-size:clamp(.9rem,1.8vw,1.1rem);
+  letter-spacing:.12em;text-transform:uppercase;
+  background:linear-gradient(120deg,#fff 30%,var(--or-vif) 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;white-space:nowrap;
+}
+.brand span{-webkit-text-fill-color:var(--or-clair);color:var(--or-clair)}
+.admin-badge{
+  font-family:var(--f-m);font-size:.55rem;letter-spacing:.2em;text-transform:uppercase;
+  color:var(--or-vif);background:rgba(212,175,90,.12);
+  border:1px solid var(--border-fort);padding:.2rem .5rem;border-radius:3px;
+  margin-left:.5rem;-webkit-text-fill-color:var(--or-vif);
+}
+.top-right{display:flex;align-items:center;gap:.8rem}
+.user-email{
+  font-family:var(--f-m);font-size:.7rem;color:var(--texte-3);
+  max-width:220px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+}
+@media(max-width:600px){.user-email{display:none}}
+
+.admin-main{
+  max-width:1280px;margin-inline:auto;
+  padding:clamp(24px,4vw,48px) clamp(16px,3vw,40px) 80px;
+}
+.admin-header{margin-bottom:2rem}
+.admin-header h1{
+  font-family:var(--f-d);font-size:clamp(1.6rem,3vw,2.2rem);font-weight:900;
+  color:var(--texte);line-height:1.1;margin-bottom:.4rem;
+}
+.admin-header p{color:var(--texte-3);font-size:.95rem;font-weight:300}
+.admin-header .eyebrow{
+  font-family:var(--f-m);font-size:.62rem;letter-spacing:.3em;text-transform:uppercase;
+  color:var(--or-clair);display:inline-flex;align-items:center;gap:.6rem;margin-bottom:.8rem;
+}
+.admin-header .eyebrow::before{content:'';width:24px;height:1px;background:var(--or-clair)}
+
+.tabs{
+  display:flex;gap:.25rem;flex-wrap:wrap;
+  border-bottom:1px solid var(--border);margin-bottom:2rem;
+}
+.tab-btn{
+  padding:.85rem 1.4rem;
+  font-family:var(--f-d);font-size:.7rem;font-weight:700;
+  letter-spacing:.14em;text-transform:uppercase;
+  color:var(--texte-3);
+  border-bottom:2px solid transparent;
+  transition:all .2s;
+  margin-bottom:-1px;
+}
+.tab-btn:hover{color:var(--or-clair)}
+.tab-btn.active{color:var(--or-clair);border-bottom-color:var(--or-clair)}
+
+.tab-panel{display:block}
+.tab-panel[hidden]{display:none}
+.panel-header{margin-bottom:1.5rem}
+.panel-header h2{
+  font-family:var(--f-d);font-size:1.4rem;font-weight:700;color:var(--texte);
+  margin-bottom:.3rem;
+}
+.panel-header p{color:var(--texte-3);font-size:.88rem;font-weight:300}
+.panel-header-row{
+  display:flex;align-items:flex-start;justify-content:space-between;
+  gap:1rem;flex-wrap:wrap;margin-bottom:1.5rem;
+}
+.panel-header-row .panel-header{margin-bottom:0}
+
+.admin-form{
+  background:linear-gradient(180deg,rgba(86,10,10,.4),rgba(26,0,0,.75));
+  border:1px solid var(--border);
+  border-radius:8px;
+  padding:clamp(20px,3vw,32px);
+  margin-bottom:2rem;
+}
+.admin-form[hidden]{display:none}
+.form-grid{
+  display:grid;grid-template-columns:1fr 1fr;gap:1rem 1.4rem;margin-bottom:1rem;
+}
+.form-grid .field.full{grid-column:1/-1}
+@media(max-width:700px){.form-grid{grid-template-columns:1fr}}
+.form-actions{
+  display:flex;gap:.7rem;flex-wrap:wrap;margin-top:1.5rem;
+  padding-top:1.5rem;border-top:1px solid var(--border);
+}
+
+.upload-group{display:flex;gap:.5rem}
+.upload-group input{flex:1}
+.btn-upload{
+  padding:.85rem 1.1rem;border-radius:4px;
+  font-family:var(--f-d);font-size:.62rem;font-weight:700;
+  letter-spacing:.14em;text-transform:uppercase;
+  background:rgba(212,175,90,.12);color:var(--or-clair);
+  border:1px solid var(--border-fort);white-space:nowrap;
+  transition:all .2s;
+}
+.btn-upload:hover{background:rgba(212,175,90,.22);color:var(--or-vif)}
+.upload-preview{margin-top:.6rem;max-width:200px;border-radius:4px;overflow:hidden;display:none}
+.upload-preview:not(:empty){display:block}
+.upload-preview img,.upload-preview video{width:100%;display:block;border-radius:4px}
+
+.item-list{display:grid;gap:1rem}
+.item-card{
+  display:flex;gap:1rem;align-items:center;
+  background:linear-gradient(180deg,rgba(86,10,10,.4),rgba(26,0,0,.75));
+  border:1px solid var(--border);border-radius:6px;
+  padding:1rem 1.2rem;
+  transition:border-color .2s;
+}
+.item-card:hover{border-color:var(--border-fort)}
+.item-thumb{
+  width:64px;height:64px;border-radius:4px;overflow:hidden;flex-shrink:0;
+  background:linear-gradient(135deg,#4a0505,var(--fond-5));
+  display:flex;align-items:center;justify-content:center;
+}
+.item-thumb img{width:100%;height:100%;object-fit:cover}
+.item-body{flex:1;min-width:0}
+.item-title{
+  font-family:var(--f-d);font-size:.95rem;font-weight:700;color:var(--texte);
+  margin-bottom:.2rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+}
+.item-meta{
+  font-family:var(--f-m);font-size:.6rem;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--or-clair);margin-bottom:.35rem;
+}
+.item-desc{
+  font-size:.82rem;color:var(--texte-3);font-weight:300;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
+}
+.item-actions{display:flex;gap:.4rem;flex-shrink:0}
+.icon-btn{
+  width:36px;height:36px;border-radius:4px;
+  display:flex;align-items:center;justify-content:center;
+  border:1px solid var(--border);color:var(--texte-2);
+  transition:all .2s;
+}
+.icon-btn:hover{border-color:var(--or-clair);color:var(--or-clair);background:rgba(212,175,90,.08)}
+.icon-btn.danger:hover{border-color:#e0a0a0;color:#e0a0a0;background:rgba(165,42,42,.15)}
+.icon-btn svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.item-status{
+  display:inline-block;font-family:var(--f-m);font-size:.55rem;
+  letter-spacing:.14em;text-transform:uppercase;
+  padding:.15rem .45rem;border-radius:3px;margin-left:.4rem;
+}
+.item-status.publie{background:rgba(45,122,78,.25);color:#8fd0a8;border:1px solid rgba(45,122,78,.5)}
+.item-status.brouillon{background:rgba(165,42,42,.2);color:#e0a0a0;border:1px solid rgba(165,42,42,.4)}
+@media(max-width:600px){
+  .item-card{flex-wrap:wrap}
+  .item-actions{width:100%;justify-content:flex-end}
+}
+
+.empty-state{
+  text-align:center;padding:3rem 1rem;color:var(--texte-3);
+  font-style:italic;font-size:.9rem;
+  border:1px dashed var(--border);border-radius:6px;
+}
+
+.modal-overlay{
+  position:fixed;inset:0;z-index:500;
+  background:rgba(0,0,0,.7);backdrop-filter:blur(4px);
+  display:flex;align-items:center;justify-content:center;
+  padding:20px;
+}
+.modal-overlay[hidden]{display:none}
+.modal{
+  background:linear-gradient(180deg,rgba(86,10,10,.9),rgba(26,0,0,.95));
+  border:1px solid var(--border-fort);border-radius:8px;
+  padding:2rem;max-width:420px;width:100%;
+  text-align:center;
+}
+.modal h3{
+  font-family:var(--f-d);font-size:1.2rem;color:var(--texte);margin-bottom:.6rem;
+}
+.modal p{color:var(--texte-3);font-size:.9rem;margin-bottom:1.5rem;font-weight:300}
+.modal-actions{display:flex;gap:.7rem;justify-content:center}
+
+.toast{
+  position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(20px);
+  background:var(--or-clair);color:var(--fond-5);
+  padding:.85rem 1.4rem;border-radius:4px;
+  font-family:var(--f-m);font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;
+  font-weight:700;
+  box-shadow:0 8px 32px rgba(0,0,0,.5);
+  z-index:1000;opacity:0;pointer-events:none;
+  transition:opacity .3s,transform .3s;
+}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.toast.error{background:var(--danger);color:#fff}
+</style>
+</head>
+<body>
+
+<!-- LOGIN -->
+<div id="loginScreen" class="auth-screen">
+  <form id="loginForm" class="auth-card" novalidate>
+    <div class="brand">FRANCIS <span>AHOUDJI</span></div>
+    <span class="eyebrow">Espace administration</span>
+    <h1>Connexion</h1>
+    <p class="sub">Accès réservé au gestionnaire du site.</p>
+    <div id="authError" class="auth-error" hidden></div>
+    <div class="field">
+      <label for="loginEmail">Adresse email</label>
+      <input type="email" id="loginEmail" name="email" autocomplete="username" required/>
+    </div>
+    <div class="field">
+      <label for="loginPassword">Mot de passe</label>
+      <input type="password" id="loginPassword" name="password" autocomplete="current-password" required/>
+    </div>
+    <button type="submit" class="btn-primary" id="loginBtn">
+      <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M13 3l9 9-9 9v-6H3v-6h10V3z"/></svg>
+      Se connecter
+    </button>
+  </form>
+</div>
+
+<!-- DASHBOARD -->
+<div id="dashboard" class="dashboard" hidden>
+  <nav class="site-top">
+    <div class="site-top-inner">
+      <a href="index.html" class="brand" aria-label="Retour au site">FRANCIS <span>AHOUDJI</span><span class="admin-badge">Admin</span></a>
+      <div class="top-right">
+        <span class="user-email" id="userEmail"></span>
+        <button type="button" class="btn-ghost btn-sm" id="logoutBtn">Déconnexion</button>
+      </div>
+    </div>
+  </nav>
+
+  <main class="admin-main">
+    <header class="admin-header">
+      <span class="eyebrow">Tableau de bord</span>
+      <h1>Gestion du portfolio</h1>
+      <p>Modifiez le contenu de votre site sans toucher au code.</p>
+    </header>
+
+    <div class="tabs" role="tablist">
+      <button class="tab-btn active" data-tab="profil" role="tab">Profil</button>
+      <button class="tab-btn" data-tab="projets" role="tab">Projets</button>
+      <button class="tab-btn" data-tab="actualites" role="tab">Actualités</button>
+      <button class="tab-btn" data-tab="parcours" role="tab">Parcours</button>
+    </div>
+
+    <!-- PROFIL -->
+    <section id="tab-profil" class="tab-panel">
+      <div class="panel-header">
+        <h2>Profil public</h2>
+        <p>Ces informations apparaissent sur les pages d'accueil et À propos.</p>
+      </div>
+      <form id="profilForm" class="admin-form" novalidate>
+        <div class="form-grid">
+          <div class="field">
+            <label for="pNom">Nom complet</label>
+            <input type="text" id="pNom" name="nom" required/>
+          </div>
+          <div class="field">
+            <label for="pMarque">Marque / Alias</label>
+            <input type="text" id="pMarque" name="marque"/>
+          </div>
+          <div class="field full">
+            <label for="pPoste">Poste principal</label>
+            <input type="text" id="pPoste" name="poste"/>
+          </div>
+          <div class="field">
+            <label for="pLoc">Localisation</label>
+            <input type="text" id="pLoc" name="localisation"/>
+          </div>
+          <div class="field">
+            <label for="pTel">Téléphone</label>
+            <input type="text" id="pTel" name="telephone"/>
+          </div>
+          <div class="field">
+            <label for="pEmail">Email</label>
+            <input type="email" id="pEmail" name="email"/>
+          </div>
+          <div class="field full">
+            <label for="pBio">Bio courte (page d'accueil)</label>
+            <textarea id="pBio" name="bio" rows="3"></textarea>
+          </div>
+          <div class="field full">
+            <label for="pBioLongue">Bio longue (page À propos)</label>
+            <textarea id="pBioLongue" name="bioLongue" rows="5"></textarea>
+          </div>
+          <div class="field">
+            <label for="pLinkedin">LinkedIn (URL)</label>
+            <input type="url" id="pLinkedin" name="linkedin"/>
+          </div>
+          <div class="field">
+            <label for="pFacebook">Facebook (URL)</label>
+            <input type="url" id="pFacebook" name="facebook"/>
+          </div>
+          <div class="field">
+            <label for="pWhatsapp">WhatsApp (numéro sans espaces)</label>
+            <input type="text" id="pWhatsapp" name="whatsapp" placeholder="2290165306475"/>
+          </div>
+        </div>
+        <div class="form-grid">
+          <div class="field">
+            <label for="pPhotoHero">Photo Hero (page d'accueil)</label>
+            <div class="upload-group">
+              <input type="text" id="pPhotoHero" name="photoHero" placeholder="URL de l'image"/>
+              <button type="button" class="btn-upload" data-upload="pPhotoHero">Téléverser</button>
+            </div>
+            <div class="upload-preview" id="pPhotoHeroPreview"></div>
+          </div>
+          <div class="field">
+            <label for="pPhotoAbout">Photo À propos</label>
+            <div class="upload-group">
+              <input type="text" id="pPhotoAbout" name="photoAbout" placeholder="URL de l'image"/>
+              <button type="button" class="btn-upload" data-upload="pPhotoAbout">Téléverser</button>
+            </div>
+            <div class="upload-preview" id="pPhotoAboutPreview"></div>
+          </div>
+        </div>
+        <div class="form-actions">
+          <button type="submit" class="btn-primary" id="saveProfilBtn">Enregistrer le profil</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- PROJETS -->
+    <section id="tab-projets" class="tab-panel" hidden>
+      <div class="panel-header-row">
+        <div class="panel-header">
+          <h2>Projets</h2>
+          <p>Gérez les projets affichés sur la page Portfolio et la page d'accueil.</p>
+        </div>
+        <button type="button" class="btn-primary btn-sm" id="addProjetBtn">+ Nouveau projet</button>
+      </div>
+
+      <form id="projetForm" class="admin-form" hidden novalidate>
+        <input type="hidden" name="id"/>
+        <div class="form-grid">
+          <div class="field full">
+            <label for="prTitre">Titre du projet</label>
+            <input type="text" id="prTitre" name="titre" required/>
+          </div>
+          <div class="field">
+            <label for="prType">Type / Catégorie</label>
+            <input type="text" id="prType" name="type" placeholder="Mission professionnelle, Projet académique…"/>
+          </div>
+          <div class="field">
+            <label for="prDate">Date</label>
+            <input type="text" id="prDate" name="date" placeholder="Novembre 2025"/>
+          </div>
+          <div class="field full">
+            <label for="prDesc">Description</label>
+            <textarea id="prDesc" name="description" rows="3" required></textarea>
+          </div>
+          <div class="field">
+            <label for="prLien">Lien externe (optionnel)</label>
+            <input type="url" id="prLien" name="lien" placeholder="https://..."/>
+          </div>
+          <div class="field">
+            <label for="prOrdre">Ordre d'affichage</label>
+            <input type="number" id="prOrdre" name="ordre" value="10"/>
+          </div>
+          <div class="field full">
+            <label for="prImage">Image (optionnel)</label>
+            <div class="upload-group">
+              <input type="text" id="prImage" name="imageUrl" placeholder="URL de l'image"/>
+              <button type="button" class="btn-upload" data-upload="prImage">Téléverser</button>
+            </div>
+            <div class="upload-preview" id="prImagePreview"></div>
+          </div>
+          <div class="field full">
+            <label style="display:flex;align-items:center;gap:.6rem;text-transform:none;letter-spacing:0;font-family:var(--f-b);font-size:.85rem;color:var(--texte-2)">
+              <input type="checkbox" id="prPublie" name="publie" checked style="width:auto;accent-color:var(--or-clair)"/>
+              Publier ce projet sur le site
+            </label>
+          </div>
+        </div>
+        <div class="form-actions">
+          <button type="submit" class="btn-primary btn-sm" id="saveProjetBtn">Enregistrer</button>
+          <button type="button" class="btn-ghost btn-sm" id="cancelProjetBtn">Annuler</button>
+        </div>
+      </form>
+
+      <div class="item-list" id="projetsList"></div>
+    </section>
+
+    <!-- ACTUALITES -->
+    <section id="tab-actualites" class="tab-panel" hidden>
+      <div class="panel-header-row">
+        <div class="panel-header">
+          <h2>Actualités (Mon actu)</h2>
+          <p>Publiez vos événements, formations, sorties et moments forts.</p>
+        </div>
+        <button type="button" class="btn-primary btn-sm" id="addActuBtn">+ Nouvelle actualité</button>
+      </div>
+
+      <form id="actuForm" class="admin-form" hidden novalidate>
+        <input type="hidden" name="id"/>
+        <div class="form-grid">
+          <div class="field full">
+            <label for="acTitre">Titre</label>
+            <input type="text" id="acTitre" name="titre" required/>
+          </div>
+          <div class="field">
+            <label for="acDate">Date</label>
+            <input type="date" id="acDate" name="date" required/>
+          </div>
+          <div class="field">
+            <label for="acCat">Catégorie</label>
+            <input type="text" id="acCat" name="categorie" placeholder="Formation, Événement, Projet…"/>
+          </div>
+          <div class="field full">
+            <label for="acResume">Résumé court</label>
+            <textarea id="acResume" name="resume" rows="2" placeholder="Une phrase qui apparaît sur la carte."></textarea>
+          </div>
+          <div class="field full">
+            <label for="acContenu">Contenu complet (optionnel)</label>
+            <textarea id="acContenu" name="contenu" rows="4"></textarea>
+          </div>
+          <div class="field">
+            <label for="acLien">Lien externe (optionnel)</label>
+            <input type="url" id="acLien" name="lien" placeholder="https://..."/>
+          </div>
+          <div class="field">
+            <label for="acImage">Image / vidéo</label>
+            <div class="upload-group">
+              <input type="text" id="acImage" name="imageUrl" placeholder="URL du média"/>
+              <button type="button" class="btn-upload" data-upload="acImage">Téléverser</button>
+            </div>
+            <div class="upload-preview" id="acImagePreview"></div>
+          </div>
+          <div class="field full">
+            <label style="display:flex;align-items:center;gap:.6rem;text-transform:none;letter-spacing:0;font-family:var(--f-b);font-size:.85rem;color:var(--texte-2)">
+              <input type="checkbox" id="acPublie" name="publie" checked style="width:auto;accent-color:var(--or-clair)"/>
+              Publier cette actualité sur le site
+            </label>
+          </div>
+        </div>
+        <div class="form-actions">
+          <button type="submit" class="btn-primary btn-sm" id="saveActuBtn">Enregistrer</button>
+          <button type="button" class="btn-ghost btn-sm" id="cancelActuBtn">Annuler</button>
+        </div>
+      </form>
+
+      <div class="item-list" id="actualitesList"></div>
+    </section>
+
+    <!-- PARCOURS -->
+    <section id="tab-parcours" class="tab-panel" hidden>
+      <div class="panel-header-row">
+        <div class="panel-header">
+          <h2>Parcours (page À propos)</h2>
+          <p>Formations, missions et expériences qui apparaissent dans la timeline.</p>
+        </div>
+        <button type="button" class="btn-primary btn-sm" id="addParcoursBtn">+ Nouvelle entrée</button>
+      </div>
+
+      <form id="parcoursForm" class="admin-form" hidden novalidate>
+        <input type="hidden" name="id"/>
+        <div class="form-grid">
+          <div class="field">
+            <label for="paType">Type</label>
+            <input type="text" id="paType" name="type" placeholder="Formation, Mission professionnelle…"/>
+          </div>
+          <div class="field">
+            <label for="paOrdre">Ordre d'affichage</label>
+            <input type="number" id="paOrdre" name="ordre" value="10"/>
+          </div>
+          <div class="field full">
+            <label for="paTitre">Titre</label>
+            <input type="text" id="paTitre" name="titre" required/>
+          </div>
+          <div class="field full">
+            <label for="paSousTitre">Sous-titre (institution, contexte…)</label>
+            <input type="text" id="paSousTitre" name="sousTitre"/>
+          </div>
+          <div class="field full">
+            <label for="paDesc">Description</label>
+            <textarea id="paDesc" name="description" rows="3"></textarea>
+          </div>
+          <div class="field full">
+            <label style="display:flex;align-items:center;gap:.6rem;text-transform:none;letter-spacing:0;font-family:var(--f-b);font-size:.85rem;color:var(--texte-2)">
+              <input type="checkbox" id="paPublie" name="publie" checked style="width:auto;accent-color:var(--or-clair)"/>
+              Afficher sur la page À propos
+            </label>
+          </div>
+        </div>
+        <div class="form-actions">
+          <button type="submit" class="btn-primary btn-sm" id="saveParcoursBtn">Enregistrer</button>
+          <button type="button" class="btn-ghost btn-sm" id="cancelParcoursBtn">Annuler</button>
+        </div>
+      </form>
+
+      <div class="item-list" id="parcoursList"></div>
+    </section>
+  </main>
+</div>
+
+<!-- CONFIRM MODAL -->
+<div class="modal-overlay" id="confirmModal" hidden>
+  <div class="modal">
+    <h3 id="confirmTitle">Confirmer la suppression</h3>
+    <p id="confirmText">Cette action est irréversible.</p>
+    <div class="modal-actions">
+      <button type="button" class="btn-ghost btn-sm" id="confirmCancel">Annuler</button>
+      <button type="button" class="btn-danger btn-sm" id="confirmOk">Supprimer</button>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="https://upload-widget.cloudinary.com/global/all.js" charset="utf-8"></script>
+<script type="module">
+import { db, auth } from './firebase-config.js';
+import {
+  doc, getDoc, setDoc, collection, getDocs, addDoc, updateDoc, deleteDoc, Timestamp
+} from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+import {
+  signInWithEmailAndPassword, signOut, onAuthStateChanged
+} from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
+
+/* ============================================================
+   HELPERS
+   ============================================================ */
+const $ = (sel, root = document) => root.querySelector(sel);
+const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, c => ({
+  '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
+}[c]));
+
+const toastEl = $('#toast');
+let toastTimer;
+function toast(msg, isError = false) {
+  toastEl.textContent = msg;
+  toastEl.classList.toggle('error', isError);
+  toastEl.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => toastEl.classList.remove('show'), 3200);
+}
+
+function toDateInput(ts) {
+  if (!ts) return '';
+  const d = ts.toDate ? ts.toDate() : new Date(ts);
+  if (isNaN(d)) return '';
+  return d.toISOString().slice(0, 10);
+}
+function inputToTimestamp(val) {
+  if (!val) return null;
+  return Timestamp.fromDate(new Date(val + 'T12:00:00'));
+}
+function fmtDate(ts) {
+  if (!ts) return '';
+  const d = ts.toDate ? ts.toDate() : new Date(ts);
+  if (isNaN(d)) return '';
+  return d.toLocaleDateString('fr-FR', { day:'numeric', month:'long', year:'numeric' });
+}
+
+/* ============================================================
+   AUTH
+   ============================================================ */
+const loginScreen = $('#loginScreen');
+const dashboard = $('#dashboard');
+const loginForm = $('#loginForm');
+const authError = $('#authError');
+const loginBtn = $('#loginBtn');
+const userEmailEl = $('#userEmail');
+
+let adminInitialized = false;
+
+onAuthStateChanged(auth, (user) => {
+  if (user) {
+    loginScreen.hidden = true;
+    dashboard.hidden = false;
+    userEmailEl.textContent = user.email || '';
+    if (!adminInitialized) {
+      adminInitialized = true;
+      initAdmin();
+    }
+  } else {
+    loginScreen.hidden = false;
+    dashboard.hidden = true;
+    userEmailEl.textContent = '';
+  }
+});
+
+loginForm.addEventListener('submit', async (e) => {
+  e.preventDefault();
+  authError.hidden = true;
+  const email = $('#loginEmail').value.trim();
+  const password = $('#loginPassword').value;
+  if (!email || !password) {
+    authError.textContent = 'Veuillez renseigner email et mot de passe.';
+    authError.hidden = false;
+    return;
+  }
+  loginBtn.disabled = true;
+  try {
+    await signInWithEmailAndPassword(auth, email, password);
+    loginForm.reset();
+  } catch (err) {
+    let msg = 'Connexion impossible.';
+    if (err.code === 'auth/invalid-credential' || err.code === 'auth/wrong-password' || err.code === 'auth/user-not-found') {
+      msg = 'Email ou mot de passe incorrect.';
+    } else if (err.code === 'auth/too-many-requests') {
+      msg = 'Trop de tentatives. Réessayez plus tard.';
+    } else if (err.code === 'auth/invalid-email') {
+      msg = 'Adresse email invalide.';
+    }
+    authError.textContent = msg;
+    authError.hidden = false;
+  } finally {
+    loginBtn.disabled = false;
+  }
+});
+
+$('#logoutBtn').addEventListener('click', async () => {
+  await signOut(auth);
+  toast('Déconnecté');
+});
+
+/* ============================================================
+   CLOUDINARY UPLOAD WIDGET
+   ============================================================ */
+let currentUploadTarget = null;
+let uploadWidget = null;
+
+function initUploadWidget() {
+  if (uploadWidget) return;
+  if (!window.cloudinary) {
+    console.warn('Cloudinary widget non chargé');
+    return;
+  }
+  uploadWidget = window.cloudinary.createUploadWidget({
+    cloudName: 'JQXB4fz4',
+    uploadPreset: 'portfolio_francis',
+    folder: 'portfolio',
+    sources: ['local', 'url', 'camera'],
+    multiple: false,
+    maxFiles: 1,
+    clientAllowedFormats: ['image', 'video'],
+    resourceType: 'auto',
+    cropping: false,
+    showAdvancedOptions: false,
+    styles: {
+      palette: {
+        window: '#3d0000',
+        windowBorder: '#d4af5a',
+        tabIcon: '#d4af5a',
+        menuIcons: '#d4af5a',
+        textDark: '#f7f2e9',
+        textLight: '#f7f2e9',
+        link: '#e8c869',
+        action: '#d4af5a',
+        inactiveTabIcon: '#b8a691',
+        error: '#e0a0a0',
+        inProgress: '#d4af5a',
+        complete: '#8fd0a8',
+        sourceBg: '#2b0000'
+      }
+    }
+  }, (error, result) => {
+    if (!error && result && result.event === 'success') {
+      const url = result.info.secure_url;
+      const input = document.getElementById(currentUploadTarget);
+      if (input) {
+        input.value = url;
+        renderPreview(currentUploadTarget, url);
+      }
+      toast('Média téléversé');
+    } else if (error) {
+      console.error('Cloudinary:', error);
+      toast('Erreur de téléversement', true);
+    }
+  });
+}
+
+function renderPreview(inputId, url) {
+  const preview = document.getElementById(inputId + 'Preview');
+  if (!preview) return;
+  if (!url) { preview.innerHTML = ''; return; }
+  const isVideo = /\.(mp4|webm|mov|avi|mkv)(\?|$)/i.test(url) || url.includes('/video/upload/');
+  preview.innerHTML = isVideo
+    ? `<video src="${esc(url)}" controls muted playsinline></video>`
+    : `<img src="${esc(url)}" alt="Aperçu" loading="lazy"/>`;
+}
+
+document.addEventListener('click', (e) => {
+  const btn = e.target.closest('[data-upload]');
+  if (!btn) return;
+  e.preventDefault();
+  currentUploadTarget = btn.dataset.upload;
+  if (!uploadWidget) initUploadWidget();
+  if (uploadWidget) uploadWidget.open();
+  else toast('Widget Cloudinary indisponible', true);
+});
+
+const PREVIEW_INPUTS = ['pPhotoHero', 'pPhotoAbout', 'prImage', 'acImage'];
+document.addEventListener('input', (e) => {
+  const t = e.target;
+  if (t && PREVIEW_INPUTS.includes(t.id)) {
+    renderPreview(t.id, t.value.trim());
+  }
+});
+
+/* ============================================================
+   TABS
+   ============================================================ */
+$$('.tab-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    $$('.tab-btn').forEach(b => b.classList.remove('active'));
+    $$('.tab-panel').forEach(p => p.hidden = true);
+    btn.classList.add('active');
+    const panel = document.getElementById('tab-' + btn.dataset.tab);
+    if (panel) panel.hidden = false;
+  });
+});
+
+/* ============================================================
+   CONFIRM MODAL
+   ============================================================ */
+const confirmModal = $('#confirmModal');
+const confirmTitle = $('#confirmTitle');
+const confirmText = $('#confirmText');
+let confirmResolve = null;
+function askConfirm(title, text) {
+  return new Promise((resolve) => {
+    confirmTitle.textContent = title;
+    confirmText.textContent = text;
+    confirmModal.hidden = false;
+    confirmResolve = resolve;
+  });
+}
+$('#confirmCancel').addEventListener('click', () => {
+  confirmModal.hidden = true;
+  if (confirmResolve) confirmResolve(false);
+});
+$('#confirmOk').addEventListener('click', () => {
+  confirmModal.hidden = true;
+  if (confirmResolve) confirmResolve(true);
+});
+
+/* ============================================================
+   INIT ADMIN
+   ============================================================ */
+async function initAdmin() {
+  initUploadWidget();
+  try {
+    await seedIfNeeded();
+  } catch (e) {
+    console.warn('Seed:', e);
+  }
+  await Promise.all([
+    loadProfil(),
+    loadProjets(),
+    loadActualites(),
+    loadParcours()
+  ]);
+}
+
+/* ============================================================
+   SEED : création auto des collections si vide
+   ============================================================ */
+async function seedIfNeeded() {
+  const profilSnap = await getDoc(doc(db, 'profil', 'principal'));
+  if (profilSnap.exists() && profilSnap.data()._seeded === true) return;
+
+  console.log('[seed] Initialisation des collections…');
+
+  // 1. Profil (créé si absent)
+  if (!profilSnap.exists()) {
+    await setDoc(doc(db, 'profil', 'principal'), {
+      nom: 'Francis AHOUDJI',
+      marque: 'Franco Digital',
+      poste: 'Community Manager & Social Media Manager',
+      localisation: 'Abomey-Calavi, Bénin',
+      bio: "Formateur et entrepreneur web, avec une formation en Sécurité des Systèmes et Réseaux Informatiques. J'accompagne les marques et organisations à structurer leur présence en ligne.",
+      bioLongue: "Je suis Francis AHOUDJI, Community Manager, Social Media Manager, formateur et entrepreneur web. Mon parcours est guidé par une conviction simple : le numérique prend toute sa valeur lorsqu'il répond à un besoin concret. Mon approche combine stratégie, créativité et rigueur technique.",
+      telephone: '+229 01 65 30 64 75',
+      email: 'francomigan@gmail.com',
+      linkedin: 'https://www.linkedin.com/',
+      facebook: 'https://www.facebook.com/',
+      whatsapp: '2290165306475',
+      photoHero: 'fa.jpg',
+      photoAbout: 'fb.jpg',
+      _seeded: false
+    });
+  }
+
+  // 2. Projets
+  const projetsSnap = await getDocs(collection(db, 'projets'));
+  if (projetsSnap.empty) {
+    const projetsSeed = [
+      { titre: 'Nero Technologies SARL', type: 'Mission professionnelle', date: '2025',
+        description: "Social Media Management & création de contenus pour valoriser Afrikmoney et EasyFact. Production de vidéos TikTok et suivi des indicateurs.",
+        lien: '', imageUrl: '', publie: true, ordre: 10 },
+      { titre: 'VISION Média', type: 'Contribution associative', date: '2025',
+        description: "Communication & couverture événementielle du Sommet de la Jeunesse Béninoise. Rédaction et adaptation des messages.",
+        lien: '', imageUrl: '', publie: true, ordre: 20 },
+      { titre: 'MAJ / ABPF', type: 'Engagement associatif', date: '2025',
+        description: "Campagnes de sensibilisation santé. Rédaction de scripts et recherche d'angles pédagogiques (Octobre Rose).",
+        lien: '', imageUrl: '', publie: true, ordre: 30 },
+      { titre: 'Majestic Cinéma Bénin', type: 'Projet de formation', date: '2025',
+        description: "Projet TITA Digital Skills by MTN. Stratégie de présence et construction d'un calendrier éditorial (Archétype « Le Magicien »).",
+        lien: '', imageUrl: '', publie: true, ordre: 40 },
+      { titre: 'Middleware sécurisé', type: 'Projet académique', date: '2025',
+        description: "Conception d'une approche permettant de maintenir des activités essentielles en cas de panne Internet pour les PME.",
+        lien: '', imageUrl: '', publie: true, ordre: 50 }
+    ];
+    for (const p of projetsSeed) await addDoc(collection(db, 'projets'), p);
+  }
+
+  // 3. Actualités
+  const actualitesSnap = await getDocs(collection(db, 'actualites'));
+  if (actualitesSnap.empty) {
+    const actualitesSeed = [
+      { titre: 'Formation en Community Management à Cotonou',
+        date: Timestamp.fromDate(new Date('2025-11-15T12:00:00')),
+        categorie: 'Formation',
+        resume: 'Session de formation sur les bonnes pratiques des réseaux sociaux pour un groupe de jeunes entrepreneurs.',
+        contenu: '', imageUrl: '', lien: '', publie: true },
+      { titre: 'Participation au Sommet de la Jeunesse Béninoise',
+        date: Timestamp.fromDate(new Date('2025-10-10T12:00:00')),
+        categorie: 'Événement',
+        resume: 'Couverture et communication digitale aux côtés de VISION Média.',
+        contenu: '', imageUrl: '', lien: '', publie: true },
+      { titre: 'Nouvelle identité digitale pour un client',
+        date: Timestamp.fromDate(new Date('2025-09-05T12:00:00')),
+        categorie: 'Projet',
+        resume: 'Refonte complète de la présence en ligne et de la ligne éditoriale.',
+        contenu: '', imageUrl: '', lien: '', publie: true }
+    ];
+    for (const a of actualitesSeed) await addDoc(collection(db, 'actualites'), a);
+  }
+
+  // 4. Parcours
+  const parcoursSnap = await getDocs(collection(db, 'parcours'));
+  if (parcoursSnap.empty) {
+    const parcoursSeed = [
+      { type: 'Formation', titre: 'Sécurité des Systèmes et Réseaux Informatiques',
+        sousTitre: 'Institut Universitaire Les Cours SONOU',
+        description: "Formation orientée vers la sécurité, la fiabilité et la continuité des services numériques. Projet académique : conception d'un middleware sécurisé permettant de maintenir les activités essentielles des PME en cas de panne Internet.",
+        ordre: 10, publie: true },
+      { type: 'Mission professionnelle', titre: 'Nero Technologies SARL',
+        sousTitre: 'Social Media Management & création de contenus',
+        description: "Valorisation d'Afrikmoney et EasyFact : production de vidéos TikTok, suivi des indicateurs et animation des communautés.",
+        ordre: 20, publie: true },
+      { type: 'Contribution associative', titre: 'VISION Média',
+        sousTitre: 'Communication & couverture événementielle',
+        description: "Couverture du Sommet de la Jeunesse Béninoise : rédaction, adaptation des messages et diffusion multi-canaux.",
+        ordre: 30, publie: true },
+      { type: 'Engagement associatif', titre: 'MAJ / ABPF',
+        sousTitre: 'Campagnes de sensibilisation santé',
+        description: "Rédaction de scripts et recherche d'angles pédagogiques, notamment dans le cadre d'Octobre Rose.",
+        ordre: 40, publie: true },
+      { type: 'Projet de formation', titre: 'Majestic Cinéma Bénin',
+        sousTitre: 'TITA Digital Skills by MTN',
+        description: "Stratégie de présence et construction d'un calendrier éditorial autour de l'archétype « Le Magicien ».",
+        ordre: 50, publie: true }
+    ];
+    for (const p of parcoursSeed) await addDoc(collection(db, 'parcours'), p);
+  }
+
+  // Marquer comme entièrement seedé
+  await setDoc(doc(db, 'profil', 'principal'), { _seeded: true }, { merge: true });
+  console.log('[seed] Terminé.');
+}
+
+/* ============================================================
+   PROFIL
+   ============================================================ */
+const profilForm = $('#profilForm');
+async function loadProfil() {
+  try {
+    const snap = await getDoc(doc(db, 'profil', 'principal'));
+    if (!snap.exists()) return;
+    const p = snap.data();
+    const setVal = (id, v) => { const el = document.getElementById(id); if (el) el.value = v ?? ''; };
+    setVal('pNom', p.nom);
+    setVal('pMarque', p.marque);
+    setVal('pPoste', p.poste);
+    setVal('pLoc', p.localisation);
+    setVal('pTel', p.telephone);
+    setVal('pEmail', p.email);
+    setVal('pBio', p.bio);
+    setVal('pBioLongue', p.bioLongue);
+    setVal('pLinkedin', p.linkedin);
+    setVal('pFacebook', p.facebook);
+    setVal('pWhatsapp', p.whatsapp);
+    setVal('pPhotoHero', p.photoHero);
+    setVal('pPhotoAbout', p.photoAbout);
+    renderPreview('pPhotoHero', p.photoHero || '');
+    renderPreview('pPhotoAbout', p.photoAbout || '');
+  } catch (e) {
+    console.warn('loadProfil:', e);
+  }
+}
+
+profilForm.addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const fd = new FormData(profilForm);
+  const data = Object.fromEntries(fd.entries());
+  Object.keys(data).forEach(k => { if (typeof data[k] === 'string') data[k] = data[k].trim(); });
+  const btn = $('#saveProfilBtn');
+  btn.disabled = true;
+  try {
+    await setDoc(doc(db, 'profil', 'principal'), data, { merge: true });
+    toast('Profil enregistré');
+  } catch (e) {
+    console.error(e);
+    toast('Erreur : ' + (e.message || 'enregistrement'), true);
+  } finally {
+    btn.disabled = false;
+  }
+});
+
+/* ============================================================
+   PROJETS
+   ============================================================ */
+const projetForm = $('#projetForm');
+const projetsList = $('#projetsList');
+let projetsCache = [];
+
+async function loadProjets() {
+  try {
+    const snap = await getDocs(collection(db, 'projets'));
+    projetsCache = snap.docs.map(d => ({ _id: d.id, ...d.data() }))
+      .sort((a, b) => (a.ordre ?? 999) - (b.ordre ?? 999));
+    renderProjets();
+  } catch (e) {
+    console.warn('loadProjets:', e);
+    projetsList.innerHTML = `<div class="empty-state">Erreur de chargement.</div>`;
+  }
+}
+
+function renderProjets() {
+  if (!projetsCache.length) {
+    projetsList.innerHTML = `<div class="empty-state">Aucun projet. Cliquez sur « Nouveau projet » pour en ajouter.</div>`;
+    return;
+  }
+  projetsList.innerHTML = projetsCache.map(p => `
+    <div class="item-card" data-id="${esc(p._id)}">
+      <div class="item-thumb">
+        ${p.imageUrl ? `<img src="${esc(p.imageUrl)}" alt="" loading="lazy"/>` : `
+          <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="var(--or-clair)" stroke-width="1.5"><path d="M3 3v18h18"/><path d="M7 12l4-4 4 4 5-5"/></svg>
+        `}
+      </div>
+      <div class="item-body">
+        <div class="item-meta">${esc(p.type || 'Projet')} · ${esc(p.date || '')}</div>
+        <div class="item-title">${esc(p.titre || '')}${p.publie === false ? ' <span class="item-status brouillon">Brouillon</span>' : ' <span class="item-status publie">Publié</span>'}</div>
+        <div class="item-desc">${esc(p.description || '')}</div>
+      </div>
+      <div class="item-actions">
+        <button type="button" class="icon-btn" data-action="edit" data-id="${esc(p._id)}" aria-label="Modifier">
+          <svg viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4 12.5-12.5z"/></svg>
+        </button>
+        <button type="button" class="icon-btn danger" data-action="delete" data-id="${esc(p._id)}" aria-label="Supprimer">
+          <svg viewBox="0 0 24 24"><path d="M3 6h18"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/></svg>
+        </button>
+      </div>
+    </div>
+  `).join('');
+}
+
+function openProjetForm(item = null) {
+  projetForm.hidden = false;
+  projetForm.reset();
+  const setVal = (n, v) => { const el = projetForm.elements[n]; if (el) el.value = v ?? ''; };
+  if (item) {
+    setVal('id', item._id);
+    setVal('titre', item.titre);
+    setVal('type', item.type);
+    setVal('date', item.date);
+    setVal('description', item.description);
+    setVal('lien', item.lien);
+    setVal('ordre', item.ordre ?? 10);
+    setVal('imageUrl', item.imageUrl);
+    projetForm.elements.publie.checked = item.publie !== false;
+    renderPreview('prImage', item.imageUrl || '');
+  } else {
+    setVal('id', '');
+    setVal('ordre', 10);
+    projetForm.elements.publie.checked = true;
+    renderPreview('prImage', '');
+  }
+  projetForm.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+$('#addProjetBtn').addEventListener('click', () => openProjetForm());
+$('#cancelProjetBtn').addEventListener('click', () => { projetForm.hidden = true; });
+
+projetForm.addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const fd = new FormData(projetForm);
+  const id = fd.get('id');
+  const data = {
+    titre: String(fd.get('titre') || '').trim(),
+    type: String(fd.get('type') || '').trim(),
+    date: String(fd.get('date') || '').trim(),
+    description: String(fd.get('description') || '').trim(),
+    lien: String(fd.get('lien') || '').trim(),
+    imageUrl: String(fd.get('imageUrl') || '').trim(),
+    ordre: Number(fd.get('ordre')) || 10,
+    publie: projetForm.elements.publie.checked
+  };
+  if (!data.titre || !data.description) {
+    toast('Titre et description requis', true);
+    return;
+  }
+  const btn = $('#saveProjetBtn');
+  btn.disabled = true;
+  try {
+    if (id) {
+      await updateDoc(doc(db, 'projets', id), data);
+      toast('Projet modifié');
+    } else {
+      await addDoc(collection(db, 'projets'), data);
+      toast('Projet ajouté');
+    }
+    projetForm.hidden = true;
+    await loadProjets();
+  } catch (err) {
+    console.error(err);
+    toast('Erreur : ' + (err.message || 'enregistrement'), true);
+  } finally {
+    btn.disabled = false;
+  }
+});
+
+projetsList.addEventListener('click', async (e) => {
+  const btn = e.target.closest('[data-action]');
+  if (!btn) return;
+  const id = btn.dataset.id;
+  const item = projetsCache.find(x => x._id === id);
+  if (!item) return;
+  if (btn.dataset.action === 'edit') {
+    openProjetForm(item);
+  } else if (btn.dataset.action === 'delete') {
+    const ok = await askConfirm('Supprimer ce projet ?', `« ${item.titre} » sera définitivement supprimé.`);
+    if (!ok) return;
+    try {
+      await deleteDoc(doc(db, 'projets', id));
+      toast('Projet supprimé');
+      await loadProjets();
+    } catch (err) {
+      toast('Erreur suppression', true);
+    }
+  }
+});
+
+/* ============================================================
+   ACTUALITES
+   ============================================================ */
+const actuForm = $('#actuForm');
+const actualitesList = $('#actualitesList');
+let actualitesCache = [];
+
+async function loadActualites() {
+  try {
+    const snap = await getDocs(collection(db, 'actualites'));
+    actualitesCache = snap.docs.map(d => ({ _id: d.id, ...d.data() }))
+      .sort((a, b) => {
+        const da = a.date?.toDate ? a.date.toDate().getTime() : new Date(a.date || 0).getTime();
+        const db2 = b.date?.toDate ? b.date.toDate().getTime() : new Date(b.date || 0).getTime();
+        return (db2 || 0) - (da || 0);
+      });
+    renderActualites();
+  } catch (e) {
+    console.warn('loadActualites:', e);
+    actualitesList.innerHTML = `<div class="empty-state">Erreur de chargement.</div>`;
+  }
+}
+
+function renderActualites() {
+  if (!actualitesCache.length) {
+    actualitesList.innerHTML = `<div class="empty-state">Aucune actualité. Cliquez sur « Nouvelle actualité » pour en ajouter.</div>`;
+    return;
+  }
+  actualitesList.innerHTML = actualitesCache.map(a => `
+    <div class="item-card" data-id="${esc(a._id)}">
+      <div class="item-thumb">
+        ${a.imageUrl ? `<img src="${esc(a.imageUrl)}" alt="" loading="lazy"/>` : `
+          <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="var(--or-clair)" stroke-width="1.5"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18"/><path d="M8 4v16"/></svg>
+        `}
+      </div>
+      <div class="item-body">
+        <div class="item-meta">${esc(a.categorie || 'News')} · ${esc(fmtDate(a.date))}</div>
+        <div class="item-title">${esc(a.titre || '')}${a.publie === false ? ' <span class="item-status brouillon">Brouillon</span>' : ' <span class="item-status publie">Publié</span>'}</div>
+        <div class="item-desc">${esc(a.resume || (a.contenu || '').slice(0, 120))}</div>
+      </div>
+      <div class="item-actions">
+        <button type="button" class="icon-btn" data-action="edit" data-id="${esc(a._id)}" aria-label="Modifier">
+          <svg viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4 12.5-12.5z"/></svg>
+        </button>
+        <button type="button" class="icon-btn danger" data-action="delete" data-id="${esc(a._id)}" aria-label="Supprimer">
+          <svg viewBox="0 0 24 24"><path d="M3 6h18"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/></svg>
+        </button>
+      </div>
+    </div>
+  `).join('');
+}
+
+function openActuForm(item = null) {
+  actuForm.hidden = false;
+  actuForm.reset();
+  const setVal = (n, v) => { const el = actuForm.elements[n]; if (el) el.value = v ?? ''; };
+  if (item) {
+    setVal('id', item._id);
+    setVal('titre', item.titre);
+    setVal('date', toDateInput(item.date));
+    setVal('categorie', item.categorie);
+    setVal('resume', item.resume);
+    setVal('contenu', item.contenu);
+    setVal('lien', item.lien);
+    setVal('imageUrl', item.imageUrl);
+    actuForm.elements.publie.checked = item.publie !== false;
+    renderPreview('acImage', item.imageUrl || '');
+  } else {
+    setVal('id', '');
+    setVal('date', new Date().toISOString().slice(0, 10));
+    actuForm.elements.publie.checked = true;
+    renderPreview('acImage', '');
+  }
+  actuForm.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+$('#addActuBtn').addEventListener('click', () => openActuForm());
+$('#cancelActuBtn').addEventListener('click', () => { actuForm.hidden = true; });
+
+actuForm.addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const fd = new FormData(actuForm);
+  const id = fd.get('id');
+  const data = {
+    titre: String(fd.get('titre') || '').trim(),
+    date: inputToTimestamp(String(fd.get('date') || '')) || Timestamp.now(),
+    categorie: String(fd.get('categorie') || '').trim(),
+    resume: String(fd.get('resume') || '').trim(),
+    contenu: String(fd.get('contenu') || '').trim(),
+    lien: String(fd.get('lien') || '').trim(),
+    imageUrl: String(fd.get('imageUrl') || '').trim(),
+    publie: actuForm.elements.publie.checked
+  };
+  if (!data.titre) {
+    toast('Le titre est requis', true);
+    return;
+  }
+  const btn = $('#saveActuBtn');
+  btn.disabled = true;
+  try {
+    if (id) {
+      await updateDoc(doc(db, 'actualites', id), data);
+      toast('Actualité modifiée');
+    } else {
+      await addDoc(collection(db, 'actualites'), data);
+      toast('Actualité ajoutée');
+    }
+    actuForm.hidden = true;
+    await loadActualites();
+  } catch (err) {
+    console.error(err);
+    toast('Erreur : ' + (err.message || 'enregistrement'), true);
+  } finally {
+    btn.disabled = false;
+  }
+});
+
+actualitesList.addEventListener('click', async (e) => {
+  const btn = e.target.closest('[data-action]');
+  if (!btn) return;
+  const id = btn.dataset.id;
+  const item = actualitesCache.find(x => x._id === id);
+  if (!item) return;
+  if (btn.dataset.action === 'edit') {
+    openActuForm(item);
+  } else if (btn.dataset.action === 'delete') {
+    const ok = await askConfirm('Supprimer cette actualité ?', `« ${item.titre} » sera définitivement supprimée.`);
+    if (!ok) return;
+    try {
+      await deleteDoc(doc(db, 'actualites', id));
+      toast('Actualité supprimée');
+      await loadActualites();
+    } catch (err) {
+      toast('Erreur suppression', true);
+    }
+  }
+});
+
+/* ============================================================
+   PARCOURS
+   ============================================================ */
+const parcoursForm = $('#parcoursForm');
+const parcoursList = $('#parcoursList');
+let parcoursCache = [];
+
+async function loadParcours() {
+  try {
+    const snap = await getDocs(collection(db, 'parcours'));
+    parcoursCache = snap.docs.map(d => ({ _id: d.id, ...d.data() }))
+      .sort((a, b) => (a.ordre ?? 999) - (b.ordre ?? 999));
+    renderParcours();
+  } catch (e) {
+    console.warn('loadParcours:', e);
+    parcoursList.innerHTML = `<div class="empty-state">Erreur de chargement.</div>`;
+  }
+}
+
+function renderParcours() {
+  if (!parcoursCache.length) {
+    parcoursList.innerHTML = `<div class="empty-state">Aucune entrée. Cliquez sur « Nouvelle entrée » pour en ajouter.</div>`;
+    return;
+  }
+  parcoursList.innerHTML = parcoursCache.map(p => `
+    <div class="item-card" data-id="${esc(p._id)}">
+      <div class="item-thumb">
+        <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="var(--or-clair)" stroke-width="1.5"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+      </div>
+      <div class="item-body">
+        <div class="item-meta">${esc(p.type || 'Étape')}${p.sousTitre ? ' · ' + esc(p.sousTitre) : ''}</div>
+        <div class="item-title">${esc(p.titre || '')}${p.publie === false ? ' <span class="item-status brouillon">Masqué</span>' : ' <span class="item-status publie">Visible</span>'}</div>
+        <div class="item-desc">${esc(p.description || '')}</div>
+      </div>
+      <div class="item-actions">
+        <button type="button" class="icon-btn" data-action="edit" data-id="${esc(p._id)}" aria-label="Modifier">
+          <svg viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4 12.5-12.5z"/></svg>
+        </button>
+        <button type="button" class="icon-btn danger" data-action="delete" data-id="${esc(p._id)}" aria-label="Supprimer">
+          <svg viewBox="0 0 24 24"><path d="M3 6h18"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/></svg>
+        </button>
+      </div>
+    </div>
+  `).join('');
+}
+
+function openParcoursForm(item = null) {
+  parcoursForm.hidden = false;
+  parcoursForm.reset();
+  const setVal = (n, v) => { const el = parcoursForm.elements[n]; if (el) el.value = v ?? ''; };
+  if (item) {
+    setVal('id', item._id);
+    setVal('type', item.type);
+    setVal('ordre', item.ordre ?? 10);
+    setVal('titre', item.titre);
+    setVal('sousTitre', item.sousTitre);
+    setVal('description', item.description);
+    parcoursForm.elements.publie.checked = item.publie !== false;
+  } else {
+    setVal('id', '');
+    setVal('ordre', 10);
+    parcoursForm.elements.publie.checked = true;
+  }
+  parcoursForm.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+$('#addParcoursBtn').addEventListener('click', () => openParcoursForm());
+$('#cancelParcoursBtn').addEventListener('click', () => { parcoursForm.hidden = true; });
+
+parcoursForm.addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const fd = new FormData(parcoursForm);
+  const id = fd.get('id');
+  const data = {
+    type: String(fd.get('type') || '').trim(),
+    titre: String(fd.get('titre') || '').trim(),
+    sousTitre: String(fd.get('sousTitre') || '').trim(),
+    description: String(fd.get('description') || '').trim(),
+    ordre: Number(fd.get('ordre')) || 10,
+    publie: parcoursForm.elements.publie.checked
+  };
+  if (!data.titre) {
+    toast('Le titre est requis', true);
+    return;
+  }
+  const btn = $('#saveParcoursBtn');
+  btn.disabled = true;
+  try {
+    if (id) {
+      await updateDoc(doc(db, 'parcours', id), data);
+      toast('Entrée modifiée');
+    } else {
+      await addDoc(collection(db, 'parcours'), data);
+      toast('Entrée ajoutée');
+    }
+    parcoursForm.hidden = true;
+    await loadParcours();
+  } catch (err) {
+    console.error(err);
+    toast('Erreur : ' + (err.message || 'enregistrement'), true);
+  } finally {
+    btn.disabled = false;
+  }
+});
+
+parcoursList.addEventListener('click', async (e) => {
+  const btn = e.target.closest('[data-action]');
+  if (!btn) return;
+  const id = btn.dataset.id;
+  const item = parcoursCache.find(x => x._id === id);
+  if (!item) return;
+  if (btn.dataset.action === 'edit') {
+    openParcoursForm(item);
+  } else if (btn.dataset.action === 'delete') {
+    const ok = await askConfirm('Supprimer cette entrée ?', `« ${item.titre} » sera définitivement supprimée.`);
+    if (!ok) return;
+    try {
+      await deleteDoc(doc(db, 'parcours', id));
+      toast('Entrée supprimée');
+      await loadParcours();
+    } catch (err) {
+      toast('Erreur suppression', true);
+    }
+  }
+});
+</script>
+</body>
+</html>
